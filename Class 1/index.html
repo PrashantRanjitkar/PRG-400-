@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ram Bahadur Sample - Professional Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic elements -->
+    <script src="https://unpkg.com/lucide@latest"></script> 
+    <style>
+        /* Custom font import and general styling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #1e293b; /* Slate 800 */
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1280px;
+        }
+        /* Custom utility for clean focus rings */
+        .focus-ring {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5); /* Indigo 500 */
+        }
+        /* Add a custom focus state for the newly styled project cards */
+        .project-card:hover {
+            border-color: #06b6d4; /* Tailwind cyan-500 */
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-200">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-extrabold text-indigo-600 hover:text-indigo-700 transition duration-300">
+                Ram Bahadur
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-300">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-300">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-300">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-300">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-button" class="md:hidden p-2 text-indigo-600 rounded-lg hover:bg-indigo-100 transition duration-300 focus:focus-ring" aria-label="Toggle menu">
+                <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown (Initially Hidden) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg border-t border-gray-100">
+            <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">About</a>
+            <a href="#skills" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Skills</a>
+            <a href="#projects" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Projects</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <main class="pt-4">
+        
+        <!-- 1. Hero Section -->
+        <section id="hero" class="py-24 md:py-32 bg-indigo-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+                <!-- Text Content -->
+                <div class="md:w-1/2 text-center md:text-left">
+                    <p class="text-lg font-semibold text-indigo-600 mb-2 uppercase tracking-wider">Software Architect & Developer</p>
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-gray-900 leading-tight mb-4">
+                        Hi, I'm <span class="text-indigo-600">Ram Bahadur</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                        Crafting efficient, scalable, and delightful digital experiences using modern cloud-native architecture.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#contact" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:-translate-y-0.5">
+                            Hire Me
+                        </a>
+                        <a href="#projects" class="px-8 py-3 bg-white border-2 border-indigo-600 text-indigo-600 font-semibold rounded-xl shadow-lg hover:bg-indigo-100 transition duration-300 transform hover:-translate-y-0.5">
+                            View Work
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Image/Placeholder -->
+                <div class="md:w-1/3 mt-12 md:mt-0 relative">
+                    <img src="https://placehold.co/400x400/6366f1/ffffff?text=Ram+Bahadur" 
+                         alt="Ram Bahadur Profile Picture Placeholder" 
+                         class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover mx-auto shadow-2xl border-4 border-white transition duration-500 hover:rotate-3">
+                    <div class="absolute inset-0 bg-indigo-200/50 rounded-full blur-xl -z-10 animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">About Me</h2>
+                <p class="text-xl text-center text-indigo-600 mb-12">Driven by innovation and structured design.</p>
+                
+                <div class="max-w-3xl mx-auto space-y-6 text-lg text-gray-700 leading-relaxed">
+                    <p>
+                        I am Ram Bahadur, a passionate and results-oriented Software Architect with over 8 years of experience building high-performance applications. My journey began with a curiosity about how systems interact, leading me to specialize in full-stack development with a strong focus on backend scalability and robust data modeling.
+                    </p>
+                    <p>
+                        I excel at translating complex business requirements into elegant, simple technical solutions. I have successfully led cross-functional teams in deploying microservices architectures on major cloud platforms (AWS, GCP). I believe in clean code, continuous learning, and fostering a collaborative environment.
+                    </p>
+                    <p>
+                        When I'm not coding, you can find me hiking local trails or mentoring aspiring developers. Let's connect and build something impactful!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">My Expertise</h2>
+                <p class="text-xl text-center text-indigo-600 mb-12">A diverse stack for full-lifecycle development.</p>
+
+                <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Skill Card Template -->
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="server" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Backend</h3>
+                        <p class="text-sm text-gray-500">Node.js, Python/Django, Go, REST/gRPC</p>
+                    </div>
+
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="cloud" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Cloud & DevOps</h3>
+                        <p class="text-sm text-gray-500">AWS, Docker, Kubernetes, Terraform</p>
+                    </div>
+
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="code" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Frontend</h3>
+                        <p class="text-sm text-gray-500">React, Vue, TypeScript, Tailwind CSS</p>
+                    </div>
+
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="database" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Data/DB</h3>
+                        <p class="text-sm text-gray-500">PostgreSQL, MongoDB, Redis, Kafka</p>
+                    </div>
+
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="lock" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Security</h3>
+                        <p class="text-sm text-gray-500">OAuth 2.0, JWT, Security Best Practices</p>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <i data-lucide="git-branch" class="h-8 w-8 text-indigo-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-1">Testing/CI</h3>
+                        <p class="text-sm text-gray-500">TDD, Jest, Cypress, GitHub Actions</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section: DESIGN MODIFIED HERE (Cyan/Teal Accent) -->
+        <section id="projects" class="py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Featured Projects</h2>
+                <p class="text-xl text-center text-cyan-600 mb-12">Architecting solutions that deliver business value.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Project 1: Cloud-Native E-Commerce Platform -->
+                    <!-- Note the change to bg-white, border-2, border-gray-200, and cyan accents -->
+                    <div class="project-card bg-white rounded-xl overflow-hidden shadow-xl border-2 border-gray-200 hover:shadow-2xl transition duration-500 group transform hover:-translate-y-1">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-2 block">Microservices</span>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">SaaS Analytics Dashboard</h3>
+                            <p class="text-gray-600 mb-4">
+                                Developed a real-time data ingestion pipeline using Kafka and deployed on Kubernetes to handle 1M+ events/day, reducing report latency by 60%.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Go</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Kubernetes</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Kafka</span>
+                            </div>
+                            <a href="#" class="text-cyan-600 font-semibold hover:text-cyan-800 transition duration-300 flex items-center">
+                                View Case Study 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Real-Time Collaboration Tool -->
+                    <div class="project-card bg-white rounded-xl overflow-hidden shadow-xl border-2 border-gray-200 hover:shadow-2xl transition duration-500 group transform hover:-translate-y-1">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-2 block">WebSockets</span>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Real-Time Collab Editor</h3>
+                            <p class="text-gray-600 mb-4">
+                                Designed and implemented a low-latency collaborative editing platform using WebSockets (Node.js) and Redis, achieving sub-100ms synchronization across users.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Node.js</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Redis</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">React</span>
+                            </div>
+                            <a href="#" class="text-cyan-600 font-semibold hover:text-cyan-800 transition duration-300 flex items-center">
+                                View Demo 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3: Financial Forecasting Service -->
+                    <div class="project-card bg-white rounded-xl overflow-hidden shadow-xl border-2 border-gray-200 hover:shadow-2xl transition duration-500 group transform hover:-translate-y-1">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-cyan-600 uppercase tracking-wider mb-2 block">AI/ML Ops</span>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Forecasting API Service</h3>
+                            <p class="text-gray-600 mb-4">
+                                Built an API gateway (Python/Django) to serve machine learning models for stock market trend prediction, handling sensitive data securely on AWS S3.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Django</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-medium px-2.5 py-0.5 rounded-full">AWS</span>
+                            </div>
+                            <a href="#" class="text-cyan-600 font-semibold hover:text-cyan-800 transition duration-300 flex items-center">
+                                Read Documentation 
+                                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-24 bg-indigo-600">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
+                <h2 class="text-4xl font-bold text-center text-white mb-4">Get In Touch</h2>
+                <p class="text-xl text-center text-indigo-200 mb-12">Let's discuss your next great project.</p>
+
+                <form id="contact-form" class="space-y-6 bg-white p-8 rounded-xl shadow-2xl">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:focus-ring focus:border-indigo-500 transition duration-150">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:focus-ring focus:border-indigo-500 transition duration-150">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:focus-ring focus:border-indigo-500 transition duration-150"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:-translate-y-0.5 focus:focus-ring">
+                        Send Message
+                    </button>
+                    
+                    <!-- Submission Confirmation Message -->
+                    <div id="confirmation-message" class="hidden mt-4 p-4 rounded-lg bg-green-100 text-green-800 font-medium">
+                        <!-- Message will be injected here -->
+                    </div>
+                </form>
+
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="py-10 bg-gray-800 text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg font-semibold mb-3">Ram Bahadur Sample</p>
+                <p class="text-sm text-gray-400 mb-6">Software Architect & Digital Craftsman</p>
+                
+                <div class="flex justify-center space-x-6">
+                    <!-- Social Icons Placeholder -->
+                    <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300" aria-label="LinkedIn">
+                        <i data-lucide="linkedin" class="h-6 w-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300" aria-label="GitHub">
+                        <i data-lucide="github" class="h-6 w-6"></i>
+                    </a>
+                    <a href="mailto:ram.bahadur.sample@email.com" class="text-gray-400 hover:text-indigo-400 transition duration-300" aria-label="Email">
+                        <i data-lucide="mail" class="h-6 w-6"></i>
+                    </a>
+                </div>
+                
+                <p class="mt-8 text-xs text-gray-500">&copy; 2025 Ram Bahadur. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle Logic
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            // Toggle hamburger/close icon
+            if (isHidden) {
+                // Show Hamburger
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>';
+            } else {
+                // Show Close (X)
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            }
+        });
+
+        // Close mobile menu when a link is clicked (for single-page navigation)
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('menu-icon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>';
+            });
+        });
+
+
+        // 2. Contact Form Submission Handling
+        const contactForm = document.getElementById('contact-form');
+        const confirmationMessage = document.getElementById('confirmation-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            
+            // Simulate form submission success
+            confirmationMessage.innerHTML = Thank you, ${name}! Your message has been received. I will get back to you shortly.;
+            confirmationMessage.classList.remove('hidden');
+
+            // Clear the form after a simulated successful submission
+            contactForm.reset();
+
+            // Hide the message after 5 seconds
+            setTimeout(() => {
+                confirmationMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+    </script>
+</body>
+</html>
